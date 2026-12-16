@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Meow language",
+    "description": "Turns the current session's assistant replies into reversible cat language. Toggle it per session from the session header; code fences stay readable; kaomoji from your data file join the code alphabet; the header's Tools button opens an encode/decode panel. The data file is <DSH_HOME>/plugin-data/dsh-meow-language/kaomoji.json (created on first use). While on, rendering is simplified: reasoning is hidden and Markdown/code highlighting/file links are inactive; turn it off to restore native Chat. Display only: the session keeps its original text, and pending or interrupted replies stay in the original language."
+  }
+}

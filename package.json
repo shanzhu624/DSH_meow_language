@@ -1,0 +1,67 @@
+{
+  "name": "dsh-meow-language",
+  "version": "0.1.0",
+  "description": "Reversible cat-language display for DSH assistant replies, with user-supplied kaomoji, per-session switching, preserved code fences, and an encode/decode panel.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shanzhu624/DSH_meow_language.git"
+  },
+  "homepage": "https://github.com/shanzhu624/DSH_meow_language",
+  "bugs": {
+    "url": "https://github.com/shanzhu624/DSH_meow_language/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "meow",
+    "kaomoji",
+    "cat-language"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test --test-isolation=none tests/codec.test.mjs tests/profile.test.mjs",
+    "check": "node --check index.js && node --check shared/codec.js && node --check shared/profile.js && node --check client.js"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "shared",
+    "src",
+    "scripts",
+    "tests",
+    "docs",
+    "cordis.patch.yml",
+    "kaomoji.default.json",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

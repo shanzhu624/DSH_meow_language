@@ -1,0 +1,8 @@
+# dsh-meow-language bundle patch.
+#
+# One Host row serves the local profile/state routes and lets the package's
+# dsh.client declaration load the browser half. The data directory is
+# <DSH_HOME>/plugin-data/dsh-meow-language by default.
+- insert:
+    - id: meow-language
+      name: dsh-meow-language
